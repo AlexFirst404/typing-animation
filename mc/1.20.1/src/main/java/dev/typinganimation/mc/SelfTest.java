@@ -37,6 +37,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
@@ -174,7 +175,138 @@ public final class SelfTest {
 
     // ================================================================ script
 
+    private void buildModernUiScript() {
+        TypingConfig cfg = ConfigManager.get();
+        TypingRenderer.Stats stats = TypingRenderer.STATS;
+        long[] mark = new long[2];
+        int[][] pixels = new int[2][];
+        String complex = "e\u0301 العربية 👩‍💻";
+        run(0, "require the Modern UI text engine", () -> {
+            try {
+                Class<?> modernUi = Class.forName("icyllis.modernui.mc.ModernUIMod");
+                check(Boolean.TRUE.equals(modernUi.getMethod("isTextEngineEnabled").invoke(null)),
+                        "Modern UI text engine is disabled");
+            } catch (ReflectiveOperationException e) {
+                throw new AssertionError("could not check Modern UI text engine", e);
+            }
+            forceLoadMixinTargets();
+            original = cfg.copy();
+            cfg.copyFrom(TypingConfig.defaults());
+            style(AppearStyle.SLIDE_UP, RemoveStyle.FADE, 900, 900);
+            cfg.staggerMs = 0;
+            cleanScreenshotDir();
+            screen = new SelfTestScreen();
+            mc.setScreen(screen);
+            screen.plain.setFocused(true);
+        });
+        run(4, "type in the Modern UI text field", () -> {
+            mark[0] = stats.transformedGlyphs;
+            screen.plain.insertText("Typing tes");
+            screen.plain.charTyped('t', 0);
+            check("Typing test".equals(screen.plain.getValue()), "Modern UI changed the accepted ASCII edit");
+        });
+        waitFor(1, "Modern UI appearance animation", 80, () -> stats.transformedGlyphs > mark[0]);
+        run(0, "capture Modern UI appearance", () -> writeScreenshot("modern-ui-appearance"));
+        run(0, "delete a character", () -> {
+            mark[1] = stats.ghostGlyphs;
+            backspace(screen.plain);
+            check("Typing tes".equals(screen.plain.getValue()), "Modern UI backspace did not delete the character");
+        });
+        waitFor(1, "Modern UI removal animation", 80, () -> stats.ghostGlyphs > mark[1]);
+        run(0, "capture Modern UI removal", () -> writeScreenshot("modern-ui-removal"));
+        run(0, "exercise Modern UI cursor and selection", () -> {
+            key(screen.plain, InputConstants.KEY_HOME);
+            screen.plain.setHighlightPos(screen.plain.getValue().length());
+            check(screen.plain.getCursorPosition() == 0 && "Typing tes".equals(screen.plain.getHighlighted()),
+                    "Modern UI changed the native cursor or selection");
+            screen.plain.setFocused(false);
+            screen.plain.setVisible(false);
+            screen.chat.setFocused(true);
+        });
+        run(4, "type a coloured command", () -> {
+            mark[0] = stats.chatGlyphs;
+            screen.chat.insertText("/say hello");
+            check("/say hello".equals(screen.chat.getValue()), "Modern UI changed the command value");
+        });
+        waitFor(1, "Modern UI formatted command animation", 80, () -> stats.chatGlyphs > mark[0]);
+        run(0, "capture Modern UI command", () -> writeScreenshot("modern-ui-command"));
+        run(0, "disable the command field effects", () -> {
+            cfg.animateChat = false;
+            mark[0] = stats.transformedGlyphs;
+            mark[1] = stats.ghostGlyphs;
+            screen.chat.charTyped('!', 0);
+            check("/say hello!".equals(screen.chat.getValue()), "the field toggle prevented native typing");
+        });
+        run(4, "check the field toggle", () -> {
+            check(stats.transformedGlyphs == mark[0] && stats.ghostGlyphs == mark[1],
+                    "the Modern UI field toggle allowed animated draws");
+            cfg.enabled = false;
+            cfg.animateChat = true;
+            screen.chat.setFocused(false);
+            screen.chat.setVisible(false);
+            screen.plain.setVisible(true);
+            screen.plain.setFocused(true);
+            key(screen.plain, InputConstants.KEY_END);
+            screen.plain.charTyped('!', 0);
+            check("Typing tes!".equals(screen.plain.getValue()), "the master toggle prevented native typing");
+        });
+        run(4, "check the master toggle and seed complex text", () -> {
+            check(stats.transformedGlyphs == mark[0] && stats.ghostGlyphs == mark[1],
+                    "the master toggle allowed Modern UI animated draws");
+            cfg.onlyWhenFocused = false;
+            screen.plain.setFocused(false);
+            screen.plain.setValue("");
+        });
+        run(4, "capture the blank field", () -> {
+            pixels[0] = modernUiFieldPixels();
+            cfg.enabled = true;
+        });
+        run(4, "insert shaping-sensitive text", () -> {
+            screen.plain.insertText(complex);
+            check(complex.equals(screen.plain.getValue()), "Modern UI changed a combining, RTL or emoji sequence");
+        });
+        run(4, "check whole-sequence native fallback", () -> {
+            check(stats.transformedGlyphs == mark[0] && stats.ghostGlyphs == mark[1],
+                    "complex Modern UI text was split into animated glyphs");
+            pixels[1] = modernUiFieldPixels();
+            check(!Arrays.equals(pixels[0], pixels[1]), "native Modern UI shaping did not draw visible text");
+            writeScreenshot("modern-ui-complex-active");
+            cfg.enabled = false;
+        });
+        run(4, "compare complex text with native Modern UI", () -> {
+            check(Arrays.equals(pixels[1], modernUiFieldPixels()), "complex text differs from native Modern UI");
+            writeScreenshot("modern-ui-complex-native");
+            check(TypingRenderer.firstError == null, "Modern UI renderer error: " + TypingRenderer.firstError);
+            cfg.copyFrom(original);
+            ConfigManager.save();
+            log("Modern UI SELFTEST: appearance, removal, command colors, selection, gates and native shaping passed");
+            pass();
+        });
+    }
+
+    private int[] modernUiFieldPixels() {
+        EditBox field = screen.plain;
+        int scale = (int) Math.round(mc.getWindow().getGuiScale());
+        int left = field.getX() * scale;
+        int top = field.getY() * scale;
+        int width = field.getWidth() * scale;
+        int height = field.getHeight() * scale;
+        int[] pixels = new int[width * height];
+        try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            for (int y = 0; y < height; y++) {
+                for (int x = 0; x < width; x++) {
+                    pixels[y * width + x] = image.getPixelRGBA(left + x, top + y);
+                }
+            }
+        }
+        return pixels;
+    }
+
     private void buildScript() {
+        if (flag("TYPINGANIMATION_MODERN_UI_SELFTEST", "typinganimation.modernui.selftest")) {
+            buildModernUiScript();
+            return;
+        }
         run(0, "force-load mixin targets", this::forceLoadMixinTargets);
         run(0, "open test screen", () -> {
             original = ConfigManager.get().copy();
@@ -1397,6 +1529,10 @@ public final class SelfTest {
         check(s.mismatches == 0, "formatter length mismatches: " + s.mismatches);
         check(s.multilineCaretGlides > 0, "the multi-line caret never glided");
         check(s.visibleCaptures > 0, "the EditBox visible-substring capture never ran");
+        pass();
+    }
+
+    private void pass() {
         finished = true;
         TypingAnimationMod.LOGGER.info(TAG + "SELFTEST PASS");
         mc.stop();

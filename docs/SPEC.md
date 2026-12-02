@@ -7,7 +7,7 @@ All code, texts and media of this project are original. Another mod with a simil
 (Modrinth), is *All Rights Reserved*: never copy, paraphrase or port its code, names of its classes, its texts or
 its assets, and never describe this mod by comparison to it (Modrinth page, README, changelog).
 
-- Mod id: `typinganimation` · Name: `Typing Animation` · Version: `1.5.0` · License: MIT
+- Mod id: `typinganimation` · Name: `Typing Animation` · Version: `1.5.1` · License: MIT
 - Java package root: `dev.typinganimation`
 - Client only. Must never be required on servers; must never crash the game (see "Safety").
 - No dependency on Fabric API. Mod Menu integration on Fabric is optional (compileOnly). Scholar compatibility is optional and does not make Scholar or its own dependencies mandatory.
@@ -119,7 +119,7 @@ unobfuscated 26.x), NeoForge/Forge use official names natively.
   `compileClasspath` in `scripts/target-common.gradle`) while the dev client runs the loader's own Mixin, so every
   injector `at`/`slice` is written in the single-value form that all Mixin and MixinExtras versions read (see the
   Fabric loader floors in section 1).
-- Output jar name: `typinganimation-1.5.0+<rangeLabel>-<loader>.jar`, rangeLabel like `1.21.6-1.21.8` or `26.3`
+- Output jar name: `typinganimation-1.5.1+<rangeLabel>-<loader>.jar`, rangeLabel like `1.21.6-1.21.8` or `26.3`
   (the only jar in `build/libs`; Fabric's remapJar, Forge 1.20.1's reobfJar and the plain jar task all produce it).
 - Mod metadata: id/name/version/license MIT/authors `AlexFirst`/description (see lang `typinganimation.description`
   in English)/icon `assets/typinganimation/icon.png`; client-only markers where the loader supports them
@@ -548,6 +548,12 @@ jar.glob=build/libs/typinganimation-*+1.21-1.21.1-neoforge.jar   (matches exactl
 - Both adapters use per-widget state and **FieldKind.MULTILINE**, including the master and focus gates. Disabling the field must not alter text entry. Loading a command, assigning the same or a different command, and viewport navigation do not replay typing effects. Accepted edits produce at most one sound; refused input and programmatic setters stay silent.
 - Foreign mixins are `@Pseudo`, with explicit published override aliases where Minecraft names are remapped. Minecraft invocations use mapped descriptors; reflection reads only upstream-owned layout/accessor APIs. Neither upstream mod nor its classes are bundled or required by Typing Animation. Each upstream mod retains its own loader and dependency requirements.
 - Unknown optional APIs fall back to the native editor and warn once per widget class. New integration checks use actual upstream widgets in isolated self-test screens, require the mod through an explicit test environment flag, preserve exact installed artifact hashes and compare native pixels. They do not submit commands or connect to a server.
+
+## 8.2 Optional Modern UI text engine
+
+- The 1.20.1, 1.21.1, 1.21.4, 1.21.8 and 26.1.2 source groups support Modern UI's published single-line `EditBox` renderers. With its text engine disabled or absent, the regular Typing Animation renderer runs.
+- The bridge uses Modern UI's glyph positions for appearance and removal effects. Text that needs shaping, the caret, selection, suggestions and input composition retain native Modern UI handling. Unknown renderer call patterns are left untouched.
+- With the regular self-test enabled, set `TYPINGANIMATION_MODERN_UI_SELFTEST=1` and install Modern UI with its text engine enabled to check insertion, removal, command colors, selection, field and master toggles, and the native rendering of complex text.
 
 ## 9. Dev self-test (every target must pass)
 

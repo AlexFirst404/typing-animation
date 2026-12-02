@@ -10,12 +10,14 @@ import dev.typinganimation.core.ConfigManager;
 
 import dev.typinganimation.core.FieldKind;
 import dev.typinganimation.mc.EditBoxAccess;
+import dev.typinganimation.mc.ModernUiEditorAnimation;
 import dev.typinganimation.mc.TypingRenderer;
 import dev.typinganimation.mc.TypingStateHolder;
 import dev.typinganimation.mc.WidgetAnimation;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.IMEPreeditOverlay;
 import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -55,6 +57,7 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
     @Shadow private int textColorUneditable;
     @Shadow private int textX;
     @Shadow private int textY;
+    @Shadow private IMEPreeditOverlay preeditOverlay;
 
     @Shadow public abstract boolean isVisible();
 
@@ -65,6 +68,41 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
 
     @Unique
     private WidgetAnimation typinganimation$anim;
+
+    @Unique
+    private ModernUiEditorAnimation typinganimation$modernUi;
+
+    /** Replaced by the mixin plugin only when all hooks into Modern UI's renderer are installed. */
+    @Unique
+    private static boolean typinganimation$modernUiHooked() { return false; }
+
+    @Unique
+    private void typinganimation$modernUiBegin(GuiGraphicsExtractor graphics) {
+        if (typinganimation$modernUi == null) {
+            typinganimation$modernUi = new ModernUiEditorAnimation();
+        }
+        EditBox box = (EditBox) (Object) this;
+        typinganimation$modernUi.begin(typinganimation$animation(), box, graphics, textX, textY, displayPos, value,
+                preeditOverlay != null || highlightPos != box.getCursorPosition());
+    }
+
+    @Unique
+    private static void typinganimation$modernUiText(GuiGraphicsExtractor graphics, Font font,
+                                                    FormattedCharSequence sequence, int x, int y, int color,
+                                                    boolean shadow, EditBox box) {
+        EditBoxMixin mixin = (EditBoxMixin) (Object) box;
+        ModernUiEditorAnimation editor = mixin.typinganimation$modernUi;
+        if (editor == null || !editor.text(mixin.typinganimation$animation(), box, graphics, font, sequence, x, y, color, shadow)) {
+            graphics.text(font, sequence, x, y, color, shadow);
+        }
+    }
+
+    @Unique
+    private void typinganimation$modernUiEnd() {
+        if (typinganimation$modernUi != null) {
+            typinganimation$modernUi.end(typinganimation$animation(), (EditBox) (Object) this, font);
+        }
+    }
 
     @Override
     public WidgetAnimation typinganimation$animation() {
@@ -90,7 +128,7 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
     @Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
     private void typinganimation$begin(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
         WidgetAnimation anim = typinganimation$animation();
-        if (isVisible()) {
+        if (isVisible() && !typinganimation$modernUiHooked()) {
             TypingRenderer.beginEditBox(anim, (EditBox) (Object) this, graphics, font, textX, textY, displayPos, value,
                     isEditable ? textColor : textColorUneditable);
         }

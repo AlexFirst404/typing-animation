@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.typinganimation.mixin",
+  "plugin": "dev.typinganimation.compat.ModernUiMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "client": [
     "AbstractSignEditScreenMixin",

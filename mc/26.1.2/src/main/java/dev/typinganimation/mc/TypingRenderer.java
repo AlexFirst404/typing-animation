@@ -1049,7 +1049,7 @@ public final class TypingRenderer {
      * single-char sequence reports 0 only for such a char: a mid-piece char drawn on its own keeps its effects inside
      * its own cell, as in vanilla ({@code FormattedCharSequence.codepoint} would always report 0).
      */
-    private static void drawGlyph(GuiGraphicsExtractor g, Font font, int codepoint, Style style, float x, float y,
+    static void drawGlyph(GuiGraphicsExtractor g, Font font, int codepoint, Style style, float x, float y,
                                   float cellWidth, CharTransform tf, int color, boolean shadow,
                                   boolean pieceStart) {
         float alpha = tf.alpha;

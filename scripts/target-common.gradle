@@ -15,7 +15,7 @@ import groovy.json.JsonSlurper
 
 def MOD_ID = 'typinganimation'
 def MOD_NAME = 'Typing Animation'
-def MOD_VERSION = '1.5.0'
+def MOD_VERSION = '1.5.1'
 def MOD_LICENSE = 'MIT'
 def MOD_AUTHORS = 'AlexFirst'
 
@@ -83,6 +83,9 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(javaRelease)
 
 sourceSets.main.java.srcDirs += ['../../core/src/main/java', "../../mc/${mcGroup}/src/main/java"]
 sourceSets.main.resources.srcDirs += ['../../common-resources', "../../mc/${mcGroup}/src/main/resources"]
+if (mcGroup in ['1.20.1', '1.21.1', '1.21.4', '1.21.8', '26.1.2']) {
+    sourceSets.main.java.srcDir '../../mc/modern-ui/src/main/java'
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

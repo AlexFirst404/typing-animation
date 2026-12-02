@@ -8,13 +8,16 @@ import dev.typinganimation.core.ConfigManager;
 
 import dev.typinganimation.core.FieldKind;
 import dev.typinganimation.mc.EditBoxHooks;
+import dev.typinganimation.mc.ModernUiEditBoxAnimation;
 import dev.typinganimation.mc.TypingStateHolder;
 import dev.typinganimation.mc.WidgetAnimator;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.FormattedCharSequence;
+import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,6 +49,53 @@ public abstract class EditBoxMixin implements TypingStateHolder {
     @Unique
     private WidgetAnimator typinganimation$animatorField;
 
+    @Unique
+    private ModernUiEditBoxAnimation typinganimation$modernUiAnimation;
+
+    // The mixin plugin enables this only after wiring the recognised Modern UI render method.
+    @Unique
+    private static boolean typinganimation$modernUiHooked() { return false; }
+
+    @Unique
+    private void typinganimation$modernUiBegin(GuiGraphics gg) {
+        if (typinganimation$modernUiAnimation == null) {
+            typinganimation$modernUiAnimation = new ModernUiEditBoxAnimation();
+        }
+        typinganimation$modernUiAnimation.begin((EditBox) (Object) this, typinganimation$animator(), gg, font,
+                value, displayPos, cursorPos, highlightPos);
+    }
+
+    @Unique
+    private void typinganimation$modernUiEnd() {
+        if (typinganimation$modernUiAnimation != null) {
+            typinganimation$modernUiAnimation.end((EditBox) (Object) this, typinganimation$animator());
+        }
+    }
+
+    @Unique
+    private static float typinganimation$modernUiLegacyText(Object renderer, FormattedCharSequence text,
+            float x, float y, int color, boolean shadow, Matrix4f matrix, MultiBufferSource source,
+            Font.DisplayMode mode, int background, int light, EditBox owner) {
+        EditBoxMixin mixin = (EditBoxMixin) (Object) owner;
+        ModernUiEditBoxAnimation animation = mixin.typinganimation$modernUiAnimation;
+        float end = animation == null ? Float.NaN : animation.drawFormatted(owner, mixin.typinganimation$animator(),
+                text, x, y, color, shadow, matrix, source, mode, background, light);
+        return Float.isNaN(end) ? ModernUiEditBoxAnimation.nativeFormatted(renderer, text, x, y, color, shadow,
+                matrix, source, mode, background, light) : end;
+    }
+
+    @Unique
+    private static float typinganimation$modernUiLegacyPlainText(Object renderer, String text,
+            float x, float y, int color, boolean shadow, Matrix4f matrix, MultiBufferSource source,
+            Font.DisplayMode mode, int background, int light, EditBox owner) {
+        EditBoxMixin mixin = (EditBoxMixin) (Object) owner;
+        ModernUiEditBoxAnimation animation = mixin.typinganimation$modernUiAnimation;
+        float end = animation == null ? Float.NaN : animation.drawPlain(owner, mixin.typinganimation$animator(),
+                text, x, y, color, shadow, matrix, source, mode, background, light);
+        return Float.isNaN(end) ? ModernUiEditBoxAnimation.nativePlain(renderer, text, x, y, color, shadow,
+                matrix, source, mode, background, light) : end;
+    }
+
     @Override
     public WidgetAnimator typinganimation$animator() {
         WidgetAnimator a = typinganimation$animatorField;
@@ -58,6 +108,7 @@ public abstract class EditBoxMixin implements TypingStateHolder {
 
     @Inject(method = "renderWidget", at = @At("HEAD"))
     private void typinganimation$begin(GuiGraphics gg, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+        if (typinganimation$modernUiHooked()) return;
         EditBoxHooks.begin((EditBox) (Object) this, typinganimation$animator(), font, value, displayPos, cursorPos,
                 highlightPos);
     }

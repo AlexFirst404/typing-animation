@@ -163,7 +163,9 @@ Use the Forge file on NeoForge 1.20.1. Quilt support is limited to the Fabric fi
 
 ## Build & contribute
 
-**1.5.0** adds 16 built-in presets, a separate in-game settings-button switch and optional command-editor adapters. See [release notes](docs/changelog-1.5.0.md), [release validation](docs/validation-1.5.0.md) and the [popular-mod compatibility survey](docs/compatibility-audit-2026-11-13.md). The survey distinguishes source inspection from runtime tests.
+**1.5.1** adds optional Modern UI compatibility for typing and deletion in standard single-line fields. See the [1.5.1 release notes](docs/changelog-1.5.1.md).
+
+**1.5.0** adds 16 built-in presets, a separate in-game settings-button switch and optional command-editor adapters. See the [1.5.0 release notes](docs/changelog-1.5.0.md), [release validation](docs/validation-1.5.0.md) and the [popular-mod compatibility survey](docs/compatibility-audit-2026-11-13.md). The survey distinguishes source inspection from runtime tests.
 
 Each `targets/<Minecraft>-<loader>/` directory is an independent Gradle project. Shared animation code lives in `core/`, Minecraft integrations in `mc/<version>/`, and translations and the pixel logo in `common-resources/`.
 

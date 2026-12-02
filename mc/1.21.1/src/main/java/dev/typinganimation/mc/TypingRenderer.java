@@ -6,6 +6,7 @@ import dev.typinganimation.core.FieldAnimationState;
 import dev.typinganimation.core.FieldKind;
 import dev.typinganimation.core.TypingAnimationMod;
 import dev.typinganimation.core.TypingConfig;
+import dev.typinganimation.core.compat.ModernUiTextLayoutAccess;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -83,6 +84,58 @@ public final class TypingRenderer {
                 return gg.drawString(font, text, x, y, color, shadow);
             }
             return layoutAndDraw(gg, font, text, c, x, y, color, shadow, a, start);
+        } finally {
+            c.end();
+        }
+    }
+
+    /** Uses Modern UI's fractional glyph advances and font hooks without replacing its selection, caret or hints. */
+    static int drawModernUiSequence(GuiGraphics gg, Font font, Object original, FormattedCharSequence sequence,
+                                    int x, int y, int color, boolean shadow, WidgetAnimator a, int start,
+                                    float poseShift, ModernUiTextLayoutAccess access) throws ReflectiveOperationException {
+        Collector c = COLLECTOR.begin();
+        try {
+            sequence.accept(c);
+            if (c.count > 0 && c.matches(a.lastValue, start)) {
+                ModernUiTextLayoutAccess.Layout layout = access.layout(sequence);
+                if (layout.separable(a.lastValue, start, c.count)) {
+                    TypingConfig cfg = ConfigManager.get();
+                    boolean idle = a.state.isIdle(cfg);
+                    int base = GlyphDrawer.opaque(color);
+                    float pen = x + poseShift;
+                    boolean clip = !idle && a.clip && gg.pose().last().pose().m30() == poseShift
+                            && gg.pose().last().pose().m31() == 0f;
+                    if (clip) {
+                        GlyphDrawer.flush(gg);
+                        GlyphDrawer.pushClip(gg, a.clipX0, a.clipY0, a.clipX1, a.clipY1);
+                    }
+                    try {
+                        for (int k = 0; k < c.count; k++) {
+                            int index = start + k;
+                            float advance = layout.advances()[k];
+                            float drawX = a.state.layoutChar(index, pen, y, advance, c.codepoints[k], c.styles[k], base);
+                            if (!idle) {
+                                boolean transformed = a.state.appearTransform(index, cfg, TF);
+                                drawChar(gg, font, a, c.codepoints[k], c.styles[k], drawX - poseShift,
+                                        pen - poseShift, y, advance, base, shadow, transformed ? TF : null);
+                            }
+                            pen += advance;
+                        }
+                        if (!idle) {
+                            GlyphDrawer.flush(gg);
+                            // Modern UI discards this result and computes its own cursor/selection positions.
+                            return (int) (x + layout.totalAdvance()) + (shadow ? 1 : 0);
+                        }
+                    } finally {
+                        if (clip) GlyphDrawer.popClip(gg);
+                    }
+                } else {
+                    a.disable();
+                }
+            }
+            return original instanceof String text
+                    ? gg.drawString(font, text, x, y, color, shadow)
+                    : gg.drawString(font, sequence, x, y, color, shadow);
         } finally {
             c.end();
         }
@@ -319,6 +372,14 @@ public final class TypingRenderer {
 
         int units(int k) {
             return Character.charCount(codepoints[k]);
+        }
+
+        boolean matches(String value, int start) {
+            if (value == null || start < 0 || count != units || start > value.length() - count) return false;
+            for (int i = 0; i < count; i++) {
+                if (codepoints[i] != value.charAt(start + i) || styles[i] == null) return false;
+            }
+            return true;
         }
 
         @Override
