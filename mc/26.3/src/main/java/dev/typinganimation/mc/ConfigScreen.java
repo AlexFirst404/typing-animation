@@ -38,7 +38,7 @@ import java.util.function.Function;
  * Four compact settings pages with a persistent live preview. Each option has a tooltip, changes apply
  * immediately, and Reset / Done stay in the same place. The layout fits a 320 x 240 scaled screen.
  */
-public class ConfigScreen extends Screen {
+public class ConfigScreen extends TypingAnimationScreen {
     private static final String PREFIX = "typinganimation.config.";
     private static final int BUTTON_WIDTH = 150;
     private static final int BUTTON_HEIGHT = 20;
@@ -165,15 +165,18 @@ public class ConfigScreen extends Screen {
         List<AbstractWidget> visible = currentOptions();
         optionOffset = Math.max(0, Math.min(optionOffset,
                 Math.max(0, (visible.size() - 1) / VISIBLE_OPTIONS * VISIBLE_OPTIONS)));
-        for (AbstractWidget widget : optionPages.keySet()) widget.visible = false;
+        for (AbstractWidget widget : optionPages.keySet()) MinecraftUi.setVisible(widget, false);
         for (int i = optionOffset; i < Math.min(visible.size(), optionOffset + VISIBLE_OPTIONS); i++) {
             AbstractWidget widget = visible.get(i);
             int cell = i - optionOffset;
             widget.setPosition(cell % 2 == 0 ? gridLeft : gridRight, gridTop + cell / 2 * 22);
-            widget.visible = true;
+            MinecraftUi.setVisible(widget, true);
         }
         if (previousOptions != null) {
-            previousOptions.visible = nextOptions.visible = optionCounter.visible = visible.size() > VISIBLE_OPTIONS;
+            boolean paginate = visible.size() > VISIBLE_OPTIONS;
+            MinecraftUi.setVisible(previousOptions, paginate);
+            MinecraftUi.setVisible(nextOptions, paginate);
+            MinecraftUi.setVisible(optionCounter, paginate);
             previousOptions.active = optionOffset > 0;
             nextOptions.active = optionOffset + VISIBLE_OPTIONS < visible.size();
             optionCounter.setMessage(Component.translatable("typinganimation.config.optionPage",
@@ -384,10 +387,10 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractTypingState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         frames++;
         demo.update(AnimationClock.nowMs());
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractTypingState(graphics, mouseX, mouseY, a);
         graphics.centeredText(font, title, width / 2, titleY, TITLE_COLOR);
         if (choosingMode) {
             graphics.centeredText(font, Component.translatable("typinganimation.config.mode.question"), width / 2, titleY + 18, 0xFFE0E0E0);

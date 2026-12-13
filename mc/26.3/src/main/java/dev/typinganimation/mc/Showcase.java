@@ -779,7 +779,7 @@ public final class Showcase {
      * and a resize reads the real cursor, so it could hover a button or a suggestion and show a tooltip in the media.
      */
     private void parkMouse() {
-        if (mc.mouseHandler.xpos() != PARKED_MOUSE || mc.mouseHandler.ypos() != PARKED_MOUSE) {
+        if (!MinecraftUi.mouseAt(mc, PARKED_MOUSE, PARKED_MOUSE)) {
             mc.mouseHandler.onMove(mc.getWindow().handle(), PARKED_MOUSE, PARKED_MOUSE, 0.0, 0.0);
         }
     }
@@ -787,7 +787,7 @@ public final class Showcase {
     /** A key press and release through {@code KeyboardHandler#keyPress} (SDL scancode + keycode). */
     private void pressKey(int key, int keycode, int mods) {
         long window = mc.getWindow().handle();
-        KeyEvent event = new KeyEvent(key, keycode, mods);
+        KeyEvent event = MinecraftUi.keyEvent(key, keycode, mods);
         mc.keyboardHandler.keyPress(window, InputConstants.PRESS, event);
         mc.keyboardHandler.keyPress(window, InputConstants.RELEASE, event);
     }

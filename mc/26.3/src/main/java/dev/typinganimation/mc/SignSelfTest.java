@@ -32,7 +32,7 @@ final class SignSelfTest {
     static void left(Screen screen) { key(screen, InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT); }
     static void down(Screen screen) { key(screen, InputConstants.KEY_DOWN, InputConstants.KEYCODE_DOWN); }
     static void backspace(Screen screen) { key(screen, InputConstants.KEY_BACKSPACE, InputConstants.KEYCODE_BACKSPACE); }
-    private static void key(Screen screen, int key, int keycode) { screen.keyPressed(new net.minecraft.client.input.KeyEvent(key, keycode, 0)); }
+    private static void key(Screen screen, int key, int keycode) { screen.keyPressed(MinecraftUi.keyEvent(key, keycode, 0)); }
 
     private static final class FixtureSign extends SignBlockEntity {
         private final boolean hanging;

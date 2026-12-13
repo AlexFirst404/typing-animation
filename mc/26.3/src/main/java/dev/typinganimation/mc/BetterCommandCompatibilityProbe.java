@@ -19,7 +19,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import java.util.List;
 
@@ -176,7 +175,7 @@ public final class BetterCommandCompatibilityProbe {
     private static void type(EditBox box,char c) { require(box.charTyped(new CharacterEvent(c)),"Command editor rejected test input"); }
     private static void key(EditBox box,int key) {
         int before=box.getCursorPosition();
-        require(box.keyPressed(new KeyEvent(key,0,0)),"Native command editor rejected navigation/delete key "+key);
+        require(box.keyPressed(MinecraftUi.keyEvent(key,0,0)),"Native command editor rejected navigation/delete key "+key);
         require(box.getCursorPosition()!=before,"Native command cursor did not move for key "+key);
     }
     private static void assign(EditBox box,String value) throws Exception { widgetClass.getMethod("setRawText",String.class).invoke(box,value); }
@@ -190,12 +189,28 @@ public final class BetterCommandCompatibilityProbe {
         ParseResults<Object> parsed=dispatcher.parse(INITIAL,new Object());
         boolean found=false;
         for (Class<?> type=suggestor.getClass();type!=null;type=type.getSuperclass()) {
-            for (var field:type.getDeclaredFields()) if (field.getType()==ParseResults.class) {
+            for (var field:type.getDeclaredFields()) {
+                Class<?> valueType=field.getType();
+                if (valueType!=ParseResults.class && !valueType.getName().equals("net.minecraft.commands.SuggestionBox$Result")) {
+                    continue;
+                }
                 require(!found,"Command suggestor fixture found ambiguous parse state");
-                field.setAccessible(true);field.set(suggestor,parsed);found=true;
+                field.setAccessible(true);
+                field.set(suggestor,wrapParseResult(valueType,parsed));
+                found=true;
             }
         }
         require(found,"Command suggestor fixture could not find its parse state");
+    }
+
+    private static Object wrapParseResult(Class<?> valueType, ParseResults<?> result) throws ReflectiveOperationException {
+        if (valueType==ParseResults.class) return result;
+        // 26.4 stores the same Brigadier result in SuggestionBox.Result.
+        Class<?> boxType=valueType.getDeclaringClass();
+        Object emptyBox=boxType.getField("EMPTY").get(null);
+        var resultConstructor=valueType.getDeclaredConstructor(boxType,ParseResults.class);
+        resultConstructor.setAccessible(true);
+        return resultConstructor.newInstance(emptyBox,result);
     }
 
     private static void capture(boolean nativeRendering) {
@@ -223,7 +238,7 @@ public final class BetterCommandCompatibilityProbe {
         });
     }
 
-    private static final class ProbeScreen extends Screen {
+    private static final class ProbeScreen extends TypingAnimationScreen {
         EditBox main,raw;long frames;
         ProbeScreen() { super(Component.literal("Better Command Block UI compatibility self-test")); }
         @Override protected void init() {
@@ -241,8 +256,8 @@ public final class BetterCommandCompatibilityProbe {
                 assign(main,INITIAL);addRenderableWidget(main);addRenderableWidget(raw);focus(main);
             } catch (Exception failure) { throw new IllegalStateException("Better Command Block UI fixture initialization",failure); }
         }
-        @Override public void extractRenderState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partialTick) {
-            frames++;graphics.fill(0,0,width,height,0xFF20242C);super.extractRenderState(graphics,mouseX,mouseY,partialTick);
+        @Override protected void extractTypingState(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partialTick) {
+            frames++;graphics.fill(0,0,width,height,0xFF20242C);super.extractTypingState(graphics,mouseX,mouseY,partialTick);
         }
         @Override public void onClose() { }
         @Override public boolean shouldCloseOnEsc() { return false; }

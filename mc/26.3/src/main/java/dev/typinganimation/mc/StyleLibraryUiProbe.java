@@ -148,7 +148,7 @@ public final class StyleLibraryUiProbe {
 
     private static void click(String key) {
         AbstractWidget widget = libraryScreen.actionButton(key);
-        require(widget != null && widget.active && widget.visible, "Library action is unavailable: " + key);
+        require(widget != null && widget.active && MinecraftUi.isVisible(widget), "Library action is unavailable: " + key);
         click(widget);
     }
 
@@ -173,7 +173,7 @@ public final class StyleLibraryUiProbe {
     private static void verifyLayout() {
         List<AbstractWidget> widgets = new ArrayList<>();
         for (var child : libraryScreen.children()) {
-            if (!(child instanceof AbstractWidget widget) || !widget.visible) continue;
+            if (!(child instanceof AbstractWidget widget) || !MinecraftUi.isVisible(widget)) continue;
             require(widget.getX() >= 0 && widget.getY() >= 0
                             && widget.getX() + widget.getWidth() <= libraryScreen.width
                             && widget.getY() + widget.getHeight() <= libraryScreen.height,

@@ -16,6 +16,9 @@
 		],
 		"modmenu": [
 			"dev.typinganimation.fabric.ModMenuIntegration"
+		],
+		"oneconfig:config": [
+			"dev.typinganimation.fabric.OneConfigIntegration"
 		]
 	},
 	"mixins": [
@@ -30,6 +33,7 @@
 		"java": ">=${java_version}"
 	},
 	"suggests": {
-		"modmenu": "*"
+		"modmenu": "*",
+		"oneconfig": ">=1.11.0"
 	}
 }

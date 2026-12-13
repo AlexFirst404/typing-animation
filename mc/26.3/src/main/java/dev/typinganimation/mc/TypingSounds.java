@@ -137,7 +137,7 @@ public final class TypingSounds {
         float volume = Math.max(0, Math.min(1, cfg.soundVolume * volumeScale));
         float pitch = Math.max(.6f, Math.min(1.6f, cfg.soundPitch));
         if (cfg.soundVariation) pitch = Math.max(.6f, Math.min(1.6f, pitch * (.96f + RANDOM.nextFloat() * .08f)));
-        SimpleSoundInstance sound = SimpleSoundInstance.forUI(resolveEvent(preset, action, customPack), pitch, volume);
+        SimpleSoundInstance sound = MinecraftUi.uiSound(resolveEvent(preset, action, customPack), pitch, volume);
         var manager = Minecraft.getInstance().getSoundManager();
         while (VOICES.size() >= 8) manager.stop(VOICES.removeFirst());
         VOICES.addLast(sound);

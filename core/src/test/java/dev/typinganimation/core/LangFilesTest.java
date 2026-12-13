@@ -48,6 +48,9 @@ class LangFilesTest {
         keys.add("typinganimation.config.mode.current");
         keys.add("typinganimation.config.customSoundChoice");
         keys.addAll(List.of(
+                "typinganimation.oneconfig.full_settings",
+                "typinganimation.oneconfig.full_settings.tooltip",
+                "typinganimation.oneconfig.open",
                 "typinganimation.config.adaptiveTyping",
                 "typinganimation.config.adaptiveTyping.tooltip",
                 "typinganimation.config.cursorCustomColor",

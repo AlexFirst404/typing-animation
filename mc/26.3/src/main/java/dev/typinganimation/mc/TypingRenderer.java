@@ -123,8 +123,14 @@ public final class TypingRenderer {
             if (!active(anim, cfg)) {
                 return;
             }
+            if (anim.signEditor != null && font.isBidirectional()) {
+                if (anim.dirty) anim.resetAll();
+                return;
+            }
             float scrollPx = anim.prefixWidth(widthProvider(font), value, displayPos);
-            if (!beginFrame(anim, cfg, graphics, textX - scrollPx, textY, displayPos, value, box.isFocused())) {
+            boolean focused = box.isFocused();
+            anim.focusedSignLine = anim.signEditor != null && focused;
+            if (!beginFrame(anim, cfg, graphics, textX - scrollPx, textY, displayPos, value, focused)) {
                 return;
             }
             int innerWidth = box.getInnerWidth();
@@ -487,6 +493,11 @@ public final class TypingRenderer {
     private static void sampleCaret(WidgetAnimation anim, float x, float lineY, boolean editBox) {
         if (anim.caretSampled) return;
         TypingConfig cfg = ConfigManager.get();
+        if (editBox && anim.signEditor != null) {
+            if (anim.focusedSignLine) anim.signEditor.sampleNativeCaret(anim, x, lineY, cfg);
+            anim.caretSampled = true;
+            return;
+        }
         FieldAnimationState cs = anim.caretState();
         float target = editBox ? x + anim.scrollPx : x;
         if (editBox && (!anim.caretTargetValid
@@ -611,6 +622,7 @@ public final class TypingRenderer {
                 drawRevealed(anim, g, widget, font, cfg, shadow);
             }
             FieldAnimationState st = anim.state;
+            if (anim.signEditor != null) anim.signEditor.recordNativeLine(anim);
             int n = st.ghostCount();
             if (n > 0) {
                 boolean clipped = false;
@@ -1089,11 +1101,11 @@ public final class TypingRenderer {
         statGlyphs++;
     }
 
-    /** Draws the caret vanilla was about to draw, moved by {@code anim.caretDx}, clipped to the widget. */
+    /** Draws the translated caret. Sign carets move across the bounds of adjacent rows. */
     private static void drawCaret(GuiGraphicsExtractor g, WidgetAnimation anim, int mode, Font font) {
         boolean clipped = false;
         try {
-            if (anim.clip) {
+            if (anim.clip && anim.signEditor == null) {
                 pushClip(g, anim.clipX0, anim.clipY0, anim.clipX1, anim.clipY1);
                 clipped = true;
             }

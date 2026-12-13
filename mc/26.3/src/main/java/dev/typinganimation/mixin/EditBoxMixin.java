@@ -10,18 +10,21 @@ import dev.typinganimation.core.ConfigManager;
 
 import dev.typinganimation.core.FieldKind;
 import dev.typinganimation.mc.EditBoxAccess;
+import dev.typinganimation.mc.MinecraftUi;
 import dev.typinganimation.mc.TypingRenderer;
 import dev.typinganimation.mc.TypingStateHolder;
 import dev.typinganimation.mc.WidgetAnimation;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.TextCursorUtils;
 import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -56,8 +59,6 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
     @Shadow private int textX;
     @Shadow private int textY;
 
-    @Shadow public abstract boolean isVisible();
-
     @Shadow
     private FormattedCharSequence applyFormat(String text, int offset) {
         throw new AssertionError("mixin shadow");
@@ -87,11 +88,27 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
         return applyFormat(text, offset);
     }
 
-    @Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
-    private void typinganimation$begin(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    @Group(name = "typinganimation_editbox_begin", min = 1, max = 1)
+    @Inject(method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            at = @At("HEAD"), require = 0)
+    private void typinganimation$beginWithInput(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+                                                float partialTick, CallbackInfo ci) {
+        typinganimation$beginFrame(graphics);
+    }
+
+    @Group(name = "typinganimation_editbox_begin", min = 1, max = 1)
+    @Inject(method = "extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At("HEAD"), require = 0)
+    private void typinganimation$begin(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        typinganimation$beginFrame(graphics);
+    }
+
+    @Unique
+    private void typinganimation$beginFrame(GuiGraphicsExtractor graphics) {
+        EditBox box = (EditBox) (Object) this;
         WidgetAnimation anim = typinganimation$animation();
-        if (isVisible()) {
-            TypingRenderer.beginEditBox(anim, (EditBox) (Object) this, graphics, font, textX, textY, displayPos, value,
+        if (MinecraftUi.isVisible(box)) {
+            TypingRenderer.beginEditBox(anim, box, graphics, font, textX, textY, displayPos, value,
                     isEditable ? textColor : textColorUneditable);
         }
     }
@@ -151,8 +168,7 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
 
     @Inject(method = "extractWidgetRenderState", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/gui/components/TextCursorUtils;extractInsertCursor(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIII)V"))
-    private void typinganimation$insertCaretDone(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
-                                                 CallbackInfo ci) {
+    private void typinganimation$insertCaretDone(CallbackInfo ci) {
         TypingRenderer.caretDrawn(typinganimation$animation());
     }
 
@@ -166,23 +182,25 @@ public abstract class EditBoxMixin implements TypingStateHolder, EditBoxAccess {
 
     @Inject(method = "extractWidgetRenderState", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/gui/components/TextCursorUtils;extractAppendCursor(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIIZ)V"))
-    private void typinganimation$appendCaretDone(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
-                                                 CallbackInfo ci) {
+    private void typinganimation$appendCaretDone(CallbackInfo ci) {
         TypingRenderer.caretDrawn(typinganimation$animation());
     }
 
     @Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
-    private void typinganimation$end(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void typinganimation$end(CallbackInfo ci) {
         TypingRenderer.endEditBox(typinganimation$animation(), this, font, textShadow);
     }
 
     /** Changes only blink timing; vanilla retains focus, selection and viewport checks. */
     @Redirect(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/TextCursorUtils;isCursorVisible(J)Z"))
     private boolean typinganimation$customBlink(long elapsed) {
+        WidgetAnimation anim = typinganimation$animation();
+        boolean nativeBlink = TextCursorUtils.isCursorVisible(elapsed);
+        if (anim.kind == FieldKind.SIGN && font.isBidirectional()) return nativeBlink;
         TypingConfig cfg = ConfigManager.get();
         long now = Util.getMillis();
-        typinganimation$animation().cursorBlink.observe(value, now);
-        return typinganimation$animation().cursorBlink.visible(net.minecraft.client.gui.components.TextCursorUtils.isCursorVisible(elapsed),
-                elapsed, now, cfg, cfg.enabled && (typinganimation$animation().forceAnimate || dev.typinganimation.core.FieldKind.isAnimated(typinganimation$animation().kind, cfg)));
+        anim.cursorBlink.observe(value, now);
+        return anim.cursorBlink.visible(nativeBlink, elapsed, now, cfg,
+                cfg.enabled && (anim.forceAnimate || FieldKind.isAnimated(anim.kind, cfg)));
     }
 }

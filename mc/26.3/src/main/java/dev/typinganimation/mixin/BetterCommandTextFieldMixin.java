@@ -24,10 +24,17 @@ public abstract class BetterCommandTextFieldMixin implements BetterCommandStateH
     }
 
     // Both development Mojang names and the published Fabric override names are explicit.
-    @Inject(method={"extractWidgetRenderState","renderWidget","render","method_48579","method_25394"},at=@At("HEAD"),require=0)
+    @Inject(method={"extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            "renderWidget","render","method_48579","method_25394"},at=@At("HEAD"),require=0)
     private void typinganimation$begin(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float partialTick,CallbackInfo ci) {
         typinganimation$betterCommandAnimation().begin(this,graphics);
     }
+
+    @Inject(method="extractWidgetRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",at=@At("HEAD"),require=0)
+    private void typinganimation$beginExtracted(GuiGraphicsExtractor graphics,CallbackInfo ci) {
+        typinganimation$betterCommandAnimation().begin(this,graphics);
+    }
+
     @Inject(method={"extractWidgetRenderState","renderWidget","render","method_48579","method_25394"},at=@At("RETURN"),require=0)
     private void typinganimation$end(CallbackInfo ci) { typinganimation$betterCommandAnimation().end(this); }
 

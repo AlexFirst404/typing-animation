@@ -97,6 +97,9 @@ public final class WidgetAnimation {
 
     /** Multi-line widgets: separate state used only to smooth the caret (both axes use the stable widget origin). */
     FieldAnimationState caretState;
+    /** In 26.4, the four native sign boxes share one caret in screen coordinates. */
+    SignAnimation signEditor;
+    boolean focusedSignLine;
 
     // ------------------------------------------------------------------ read-only info (self-test / debugging)
     /** Number of frames our path was active for this widget. */
@@ -146,6 +149,9 @@ public final class WidgetAnimation {
         cursorBlink.reset();
         cursorBlinkFrame = -2L;
         state.reset();
+        if (signEditor != null) {
+            signEditor.resetCaret();
+        }
         if (caretState != null) {
             caretState.reset();
         }

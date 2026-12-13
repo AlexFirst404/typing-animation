@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -63,8 +64,23 @@ public abstract class MultiLineEditBoxMixin extends AbstractTextAreaWidget imple
         return a;
     }
 
-    @Inject(method = "extractContents", at = @At("HEAD"))
-    private void typinganimation$begin(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    @Group(name = "typinganimation_multiline_begin", min = 1, max = 1)
+    @Inject(method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+            at = @At("HEAD"), require = 0)
+    private void typinganimation$beginWithInput(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+                                                float partialTick, CallbackInfo ci) {
+        typinganimation$beginFrame(graphics);
+    }
+
+    @Group(name = "typinganimation_multiline_begin", min = 1, max = 1)
+    @Inject(method = "extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+            at = @At("HEAD"), require = 0)
+    private void typinganimation$begin(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        typinganimation$beginFrame(graphics);
+    }
+
+    @Unique
+    private void typinganimation$beginFrame(GuiGraphicsExtractor graphics) {
         TypingRenderer.beginMultiline(typinganimation$animation(), this, graphics, getInnerLeft(), getInnerTop(),
                 scrollAmount(), textField.value(), isFocused());
         List<?> lines = ((MultilineTextFieldAccessor) (Object) textField).typinganimation$displayLines();
@@ -127,8 +143,7 @@ public abstract class MultiLineEditBoxMixin extends AbstractTextAreaWidget imple
 
     @Inject(method = "extractContents", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/gui/components/TextCursorUtils;extractInsertCursor(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIII)V"))
-    private void typinganimation$insertCaretDone(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
-                                                 CallbackInfo ci) {
+    private void typinganimation$insertCaretDone(CallbackInfo ci) {
         TypingRenderer.caretDrawn(typinganimation$animation());
     }
 
@@ -142,13 +157,12 @@ public abstract class MultiLineEditBoxMixin extends AbstractTextAreaWidget imple
 
     @Inject(method = "extractContents", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
             target = "Lnet/minecraft/client/gui/components/TextCursorUtils;extractAppendCursor(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIIZ)V"))
-    private void typinganimation$appendCaretDone(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a,
-                                                 CallbackInfo ci) {
+    private void typinganimation$appendCaretDone(CallbackInfo ci) {
         TypingRenderer.caretDrawn(typinganimation$animation());
     }
 
     @Inject(method = "extractContents", at = @At("TAIL"))
-    private void typinganimation$end(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void typinganimation$end(CallbackInfo ci) {
         TypingRenderer.end(typinganimation$animation(), this, font, textShadow);
     }
 

@@ -40,6 +40,33 @@ public final class SignAnimation {
     /** Rendered sign frames and animation evidence used by the dev self-test/showcase. */
     public long frames, animatedFrames, caretGlides, verticalCaretGlides, ghostFrames;
 
+    public void attachLine(TypingStateHolder line) {
+        WidgetAnimation animation = line.typinganimation$animation();
+        animation.kind = FieldKind.SIGN;
+        animation.signEditor = this;
+    }
+
+    public void resetCaret() {
+        caret.reset();
+    }
+
+    /** The focused native line updates a single caret shared with the other lines. */
+    void sampleNativeCaret(WidgetAnimation line, float x, float y, TypingConfig cfg) {
+        caret.beginFrame(line.nowMs, 0, 0, 0);
+        caret.sync("", line.animate && !line.caretSelection, cfg);
+        line.caretDx = caret.caretX(x, cfg) - x + line.shift;
+        line.caretDy = caret.caretY(y, cfg) - y;
+        if (line.caretDx != 0 || line.caretDy != 0) caretGlides++;
+        if (line.caretDy != 0) verticalCaretGlides++;
+        caret.endFrame();
+    }
+
+    void recordNativeLine(WidgetAnimation line) {
+        if (line.focusedSignLine) frames++;
+        if (!line.idle) animatedFrames++;
+        if (line.state.ghostCount() > 0) ghostFrames++;
+    }
+
     public void begin(Object owner, GuiGraphicsExtractor graphics, Font font, String[] messages,
                       int lineHeight, int focusedLine, int cursorPos, boolean selection) {
         this.owner = owner;

@@ -18,7 +18,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 
 /** Local library manager. Files are read only after an explicit Import action. */
-public final class StyleLibraryScreen extends Screen {
+public final class StyleLibraryScreen extends TypingAnimationScreen {
     private static final String PREFIX = "typinganimation.config.library.";
     private final ConfigScreen parent;
     private final boolean sounds;
@@ -57,7 +57,7 @@ public final class StyleLibraryScreen extends Screen {
         nameInput.setMaxLength(40);
         nameInput.setValue(enteredName);
         nameInput.setResponder(value -> enteredName = value);
-        nameInput.visible = !sounds;
+        MinecraftUi.setVisible(nameInput, !sounds);
         addRenderableWidget(nameInput);
         pathInput = new EditBox(font, left, top + 92, 310, 20,
                 Component.translatable(PREFIX + "path"));
@@ -250,9 +250,9 @@ public final class StyleLibraryScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractTypingState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractTypingState(graphics, mouseX, mouseY, partialTick);
         graphics.centeredText(font, title, width / 2, top + 6, 0xFFFFFFFF);
         if (!sounds) graphics.text(font, Component.translatable(PREFIX + "name"), width / 2 - 155, top + 45, 0xFFCCCCCC);
         else graphics.centeredText(font, Component.translatable(PREFIX + "soundHint"), width / 2, top + 56, 0xFFCCCCCC);

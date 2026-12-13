@@ -7,7 +7,7 @@ All code, texts and media of this project are original. Another mod with a simil
 (Modrinth), is *All Rights Reserved*: never copy, paraphrase or port its code, names of its classes, its texts or
 its assets, and never describe this mod by comparison to it (Modrinth page, README, changelog).
 
-- Mod id: `typinganimation` · Name: `Typing Animation` · Version: `1.5.1` · License: MIT
+- Mod id: `typinganimation` · Name: `Typing Animation` · Version: `1.6.0` · License: MIT
 - Java package root: `dev.typinganimation`
 - Client only. Must never be required on servers; must never crash the game (see "Safety").
 - No dependency on Fabric API. Mod Menu integration on Fabric is optional (compileOnly). Scholar compatibility is optional and does not make Scholar or its own dependencies mandatory.
@@ -16,9 +16,9 @@ its assets, and never describe this mod by comparison to it (Modrinth page, READ
 
 Each row is a *standalone* Gradle project in `targets/<anchor>-<loader>/` compiled against the anchor
 Minecraft version and declaring the listed supported range in its metadata.
-Loader versions below are "latest as of 2026-09-29"; bumping to a newer patch is fine.
+The loader columns list the build line for each target.
 
-| Anchor MC | Declared range     | Java | NeoForge            | Forge            | Fabric (loader 0.19.5) |
+| Anchor MC | Declared range     | Java | NeoForge            | Forge            | Fabric |
 |-----------|--------------------|------|---------------------|------------------|------------------------|
 | 1.20.1    | 1.20 – 1.20.1      | 17   | — (Forge jar also runs on NeoForge 1.20.1, tested with 47.1.106) | 47.4.x | yes |
 | 1.21.1    | 1.21 – 1.21.1      | 21   | 21.1.252            | 52.1.x           | yes |
@@ -30,6 +30,7 @@ Loader versions below are "latest as of 2026-09-29"; bumping to a newer patch is
 | 26.1.2    | 26.1 – 26.1.2      | 25   | 26.1.2.112          | 64.1.x           | yes |
 | 26.2      | 26.2               | 25   | 26.2.0.88           | 65.1.x           | yes |
 | 26.3      | 26.3               | 25   | 26.3.0.34-beta (**primary target**) | 66.0.x | yes |
+| 26.4      | 26.4               | 25   | 26.4.0.25-beta      | 67.0.x           | yes |
 
 A declared range wider than the anchor is allowed only if the used APIs are identical across it;
 if in doubt, narrow the range. (Forge ships separate builds per patch; its dependency range must
@@ -38,15 +39,17 @@ still admit every MC version in the declared range, or be narrowed.)
 Declared ranges in the metadata (all derived from `target.properties` `mc.range` by `scripts/target-common.gradle`):
 Forge/NeoForge use closed Maven ranges (`[1.21.6,1.21.8]`, `[26.3]`), never half-open ones such as `[1.21.6,1.21.9)`,
 which would admit the next version's pre-releases and release candidates; Fabric uses `>=a <=b` or the exact version.
+The 26.4 targets share the client source with 26.3 and select version-specific helpers for changed screen,
+input, sound, and sign APIs.
 Loader floors (in each target's `gradle.properties`):
 - NeoForge `neo_version_range` = the first build line of the declared range, with its betas: `[21.0.0-beta,)`,
   `[21.4.0-beta,)`, `[21.5.0-beta,)`, `[21.6.0-beta,)`, `[21.9.0-beta,)`, `[21.11.0-beta,)`, `[26.1.0-beta,)`,
-  `[26.2.0-beta,)`, `[26.3.0-beta,)` (never just the build the target compiles against).
+  `[26.2.0-beta,)`, `[26.3.0-beta,)`, `[26.4.0-beta,)` (never just the build the target compiles against).
 - Forge `forge_version_range` (also the javafml `loaderVersion`) = the Forge major of the lowest declared MC version.
 - Fabric `fabricloader_dependency` = the stable loader that Fabric's announcement of that Minecraft line told players
   to install: 1.20–1.20.1 `>=0.14.19`, 1.21–1.21.1 `>=0.15.11`, 1.21.4 `>=0.16.9`, 1.21.5 `>=0.16.10`,
   1.21.6–1.21.8 `>=0.16.14`, 1.21.9–1.21.10 `>=0.17.2`, 1.21.11 `>=0.18.1`, 26.1–26.1.2 `>=0.18.4`, 26.2 `>=0.19.3`,
-  26.3 `>=0.19.5`. All of them bundle a Mixin that knows the `compatibilityLevel` we use. The floors below 0.19.5
+  26.3 `>=0.19.5`, 26.4 `>=0.20.1`. All of them bundle a Mixin that knows the `compatibilityLevel` we use. The floors below 0.19.5
   also rely on the Fabric compile-classpath pin of section 3: compiled against the Mixin of Fabric Loader 0.19.5
   (sponge-mixin 0.17.4, where `at` of `@Redirect`/`@ModifyArg`/`@ModifyVariable` is an array), a `@Redirect` is
   written as `at=[@At]`, and the MixinExtras 0.3.0–0.5.4 bundled with Fabric Loader 0.15.0–0.19.4 (and Quilt Loader
@@ -119,7 +122,7 @@ unobfuscated 26.x), NeoForge/Forge use official names natively.
   `compileClasspath` in `scripts/target-common.gradle`) while the dev client runs the loader's own Mixin, so every
   injector `at`/`slice` is written in the single-value form that all Mixin and MixinExtras versions read (see the
   Fabric loader floors in section 1).
-- Output jar name: `typinganimation-1.5.1+<rangeLabel>-<loader>.jar`, rangeLabel like `1.21.6-1.21.8` or `26.3`
+- Output jar name: `typinganimation-1.6.0+<rangeLabel>-<loader>.jar`, rangeLabel like `1.21.6-1.21.8` or `26.4`
   (the only jar in `build/libs`; Fabric's remapJar, Forge 1.20.1's reobfJar and the plain jar task all produce it).
 - Mod metadata: id/name/version/license MIT/authors `AlexFirst`/description (see lang `typinganimation.description`
   in English)/icon `assets/typinganimation/icon.png`; client-only markers where the loader supports them
@@ -554,6 +557,11 @@ jar.glob=build/libs/typinganimation-*+1.21-1.21.1-neoforge.jar   (matches exactl
 - The 1.20.1, 1.21.1, 1.21.4, 1.21.8 and 26.1.2 source groups support Modern UI's published single-line `EditBox` renderers. With its text engine disabled or absent, the regular Typing Animation renderer runs.
 - The bridge uses Modern UI's glyph positions for appearance and removal effects. Text that needs shaping, the caret, selection, suggestions and input composition retain native Modern UI handling. Unknown renderer call patterns are left untouched.
 - With the regular self-test enabled, set `TYPINGANIMATION_MODERN_UI_SELFTEST=1` and install Modern UI with its text engine enabled to check insertion, removal, command colors, selection, field and master toggles, and the native rendering of complex text.
+
+## 8.3 Optional OneConfig settings
+
+- On compatible Fabric versions, OneConfig 1.11.0+ discovers the `oneconfig:config` entrypoint. The OneConfig card offers the main animation and typing-sound switches and opens the full Typing Animation settings with presets and live preview.
+- The switches read and save Typing Animation's own configuration. The OneConfig API is compile-only.
 
 ## 9. Dev self-test (every target must pass)
 

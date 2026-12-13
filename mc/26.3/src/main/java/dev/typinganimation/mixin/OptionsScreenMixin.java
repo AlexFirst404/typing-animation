@@ -1,6 +1,7 @@
 package dev.typinganimation.mixin;
 
 import dev.typinganimation.core.TypingAnimationMod;
+import dev.typinganimation.mc.MinecraftUi;
 import dev.typinganimation.mc.OptionsButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.GridLayout;
@@ -79,8 +80,8 @@ public abstract class OptionsScreenMixin extends Screen implements OptionsButton
                 button = grid != null ? OptionsButton.addToGrid(grid, this) : OptionsButton.createCorner(this, font);
                 typinganimation$button = button;
                 addRenderableWidget(button); // a new grid row is placed by the arrangeElements() that follows
-            } else if (button.visible != wanted) {
-                button.visible = wanted;
+            } else if (MinecraftUi.isVisible(button) != wanted) {
+                MinecraftUi.setVisible(button, wanted);
                 button.active = wanted;
                 if (!wanted && getFocused() == button) {
                     setFocused(null);

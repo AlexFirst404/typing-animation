@@ -22,7 +22,7 @@ import java.util.List;
  * partly bold formatter similar to command highlighting, and a multi-line field. Solid background, so pixel
  * comparisons do not depend on the panorama.
  */
-final class SelfTestScreen extends Screen {
+final class SelfTestScreen extends TypingAnimationScreen {
     static final int BACKGROUND = 0xFF20242C;
     static final int CHAT_BAR = 0xFF000000;
     /**
@@ -107,7 +107,7 @@ final class SelfTestScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractTypingBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         graphics.fill(0, 0, width, height, BACKGROUND);
         graphics.fill(chat.getX() - 2, chat.getY() - 2, chat.getX() + chat.getWidth() + 2, chat.getY() + chat.getHeight(),
                 CHAT_BAR);
@@ -117,9 +117,9 @@ final class SelfTestScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractTypingState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         frames++;
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractTypingState(graphics, mouseX, mouseY, a);
         graphics.centeredText(font, title, width / 2, 8, 0xFFFFFFFF);
     }
 

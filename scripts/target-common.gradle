@@ -15,7 +15,7 @@ import groovy.json.JsonSlurper
 
 def MOD_ID = 'typinganimation'
 def MOD_NAME = 'Typing Animation'
-def MOD_VERSION = '1.5.1'
+def MOD_VERSION = '1.6.0'
 def MOD_LICENSE = 'MIT'
 def MOD_AUTHORS = 'AlexFirst'
 
@@ -83,8 +83,35 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(javaRelease)
 
 sourceSets.main.java.srcDirs += ['../../core/src/main/java', "../../mc/${mcGroup}/src/main/java"]
 sourceSets.main.resources.srcDirs += ['../../common-resources', "../../mc/${mcGroup}/src/main/resources"]
+if (mcGroup == '26.4') {
+    // The 26.4 target reuses the 26.3 client implementation and replaces the changed screen, input, and sign APIs.
+    def sharedClient = objects.sourceDirectorySet('mc26Shared', 'Shared Minecraft 26.3 and 26.4 client sources')
+    sharedClient.srcDir '../../mc/26.3/src/main/java'
+    sharedClient.exclude(
+            'dev/typinganimation/mc/MinecraftUi.java',
+            'dev/typinganimation/mc/TypingAnimationScreen.java',
+            'dev/typinganimation/mixin/AbstractSignEditScreenMixin.java',
+            'dev/typinganimation/mixin/SignSoundMixin.java')
+    sourceSets.main.java.source(sharedClient)
+    sourceSets.main.resources.srcDir '../../mc/26.3/src/main/resources'
+}
 if (mcGroup in ['1.20.1', '1.21.1', '1.21.4', '1.21.8', '26.1.2']) {
     sourceSets.main.java.srcDir '../../mc/modern-ui/src/main/java'
+}
+if (loader == 'fabric' && mcGroup != '1.20.1') {
+    sourceSets.main.java.srcDir '../../mc/oneconfig/src/main/java'
+    repositories {
+        maven {
+            name = 'Polyfrost'
+            url = 'https://repo.polyfrost.org/releases'
+            content { includeGroup 'org.polyfrost.oneconfig' }
+        }
+    }
+    dependencies {
+        ['config', 'config-impl', 'utils'].each { module ->
+            compileOnly("org.polyfrost.oneconfig:${module}:1.11.0") { transitive = false }
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

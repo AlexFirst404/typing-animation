@@ -30,7 +30,6 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
@@ -802,14 +801,14 @@ public final class SelfTest {
             AbstractWidget slider = config.option("durationMs");
             config.allowKeyboardAdjust("durationMs");
             int before = cfg().durationMs;
-            slider.keyPressed(new KeyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0));
+            slider.keyPressed(MinecraftUi.keyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0));
             check(cfg().durationMs == Math.min(before + 10, TypingConfig.DURATION_MAX_MS),
                     "right arrow moved the duration slider from " + before + " to " + cfg().durationMs);
-            slider.keyPressed(new KeyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0));
-            slider.keyPressed(new KeyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0));
+            slider.keyPressed(MinecraftUi.keyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0));
+            slider.keyPressed(MinecraftUi.keyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0));
             check(cfg().durationMs == Math.max(before - 10, TypingConfig.DURATION_MIN_MS),
                     "left arrow moved the duration slider to " + cfg().durationMs + " (from " + before + ")");
-            slider.keyPressed(new KeyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0));
+            slider.keyPressed(MinecraftUi.keyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0));
             check(cfg().durationMs == before, "duration slider did not return to " + before);
             config.setFocused(null);
         });
@@ -887,8 +886,8 @@ public final class SelfTest {
             click(config, config.doneButton());
             check(mc.gui.screen() == options, "Done did not return to the Options screen");
             AbstractWidget b = optionsButtonOrNull(options);
-            if (ConfigAccess.canHideOptionsButton()) check(b == null || (!b.visible && !b.active), "options button still shown after switching it off");
-            else check(b != null && b.visible && b.active, "settings entry hidden without Mod Menu");
+            if (ConfigAccess.canHideOptionsButton()) check(b == null || (!MinecraftUi.isVisible(b) && !b.active), "options button still shown after switching it off");
+            else check(b != null && MinecraftUi.isVisible(b) && b.active, "settings entry hidden without Mod Menu");
         });
         waitFrames(2);
         act("options button on again", () -> {
@@ -899,7 +898,7 @@ public final class SelfTest {
             check(cfg().optionsButton, "optionsButton toggle did not switch on");
             click(config, config.doneButton());
             AbstractWidget b = findOptionsButton(options);
-            check(b.visible && b.active, "options button not shown again after switching it on");
+            check(MinecraftUi.isVisible(b) && b.active, "options button not shown again after switching it on");
             checkLayout(options, "OptionsScreen (button on again)", false);
         });
         act("options opened with the button off", () -> {
@@ -914,7 +913,7 @@ public final class SelfTest {
             click(config, config.doneButton());
             check(mc.gui.screen() == second, "Done did not return to the second Options screen");
             AbstractWidget b = findOptionsButton(second);
-            check(b.visible && b.active, "options button not added after switching it on");
+            check(MinecraftUi.isVisible(b) && b.active, "options button not added after switching it on");
             checkLayout(second, "OptionsScreen (button added later)", false);
             mc.gui.setScreen(options);
         });
@@ -1126,9 +1125,9 @@ public final class SelfTest {
             config.chooseSettingsMode(false);
             check(cfg().settingsModeChosen && !cfg().advancedSettings && !config.choosingMode(), "basic choice not applied");
             config.showOption("durationMs");
-            check(!config.option("durationMs").visible, "technical duration shown in basic mode");
+            check(!MinecraftUi.isVisible(config.option("durationMs")), "technical duration shown in basic mode");
             config.showOption("appearStyle");
-            check(config.option("appearStyle").visible, "basic appearance choice missing");
+            check(MinecraftUi.isVisible(config.option("appearStyle")), "basic appearance choice missing");
         });
         waitFrames(3);
         screenshot("25-basic-settings");
@@ -1137,7 +1136,7 @@ public final class SelfTest {
             for (String key : new String[]{"adaptiveTyping", "cursorCustomColor", "cursorHexColor", "cursorBlinkMs",
                     "cursorSoftBlink", "cursorKeepVisibleWhileTyping", "maxStaggerMs", "soundPitch"}) {
                 config.showOption(key);
-                check(config.option(key).visible, "detailed control unreachable: " + key);
+                check(MinecraftUi.isVisible(config.option(key)), "detailed control unreachable: " + key);
                 checkLayout(config, "detailed option " + key, true);
             }
             config.showOption("cursorHexColor");
@@ -1234,7 +1233,7 @@ public final class SelfTest {
             String clipboard = mc.keyboardHandler.getClipboard();
             try {
                 mc.keyboardHandler.setClipboard(" pasted text with many characters");
-                screen.plain.keyPressed(new KeyEvent(InputConstants.KEY_V, InputConstants.KEYCODE_V, InputConstants.MOD_CONTROL));
+                screen.plain.keyPressed(MinecraftUi.keyEvent(InputConstants.KEY_V, InputConstants.KEYCODE_V, InputConstants.MOD_CONTROL));
             } finally { mc.keyboardHandler.setClipboard(clipboard); }
             check(TypingSounds.playedCount == 1 && TypingSounds.lastAction == TypingSoundAction.KEY, "paste emitted a sound burst");
         });
@@ -1361,7 +1360,7 @@ public final class SelfTest {
             paused[0] = new OptionsScreen(new PauseScreen(true), mc.options);
             mc.gui.setScreen(paused[0]);
             AbstractWidget entry = findOptionsButton(paused[0]);
-            check(entry.visible && entry.active, "pause settings entry missing when enabled");
+            check(MinecraftUi.isVisible(entry) && entry.active, "pause settings entry missing when enabled");
         });
         waitFrames(2);
         act("hide pause settings entry through Basic controls", () -> {
@@ -1369,7 +1368,7 @@ public final class SelfTest {
             ConfigScreen edit = (ConfigScreen) mc.gui.screen();
             edit.showOption("pauseOptionsButton");
             AbstractWidget toggle = edit.option("pauseOptionsButton");
-            check(toggle.visible && toggle.active,
+            check(MinecraftUi.isVisible(toggle) && toggle.active,
                     "pause visibility toggle unavailable in Basic mode with animation disabled");
             click(edit, toggle);
             check(!cfg().pauseOptionsButton && cfg().optionsButton,
@@ -1380,7 +1379,7 @@ public final class SelfTest {
                             && access.typinganimation$lastScreen() instanceof PauseScreen,
                     "Done lost the pause options context");
             AbstractWidget entry = optionsButtonOrNull(mc.gui.screen());
-            check(entry == null || (!entry.visible && !entry.active),
+            check(entry == null || (!MinecraftUi.isVisible(entry) && !entry.active),
                     "pause settings entry stayed visible after returning from config");
             ConfigManager.reload();
             check(!cfg().pauseOptionsButton && cfg().optionsButton && !cfg().enabled,
@@ -1391,7 +1390,7 @@ public final class SelfTest {
             paused[0] = new OptionsScreen(new PauseScreen(true), mc.options);
             mc.gui.setScreen(paused[0]);
             AbstractWidget entry = optionsButtonOrNull(paused[0]);
-            check(entry == null || (!entry.visible && !entry.active),
+            check(entry == null || (!MinecraftUi.isVisible(entry) && !entry.active),
                     "reopening pause options restored a hidden settings entry");
         });
         waitFrames(2);
@@ -1400,7 +1399,7 @@ public final class SelfTest {
             main[0] = new OptionsScreen(new TitleScreen(), mc.options);
             mc.gui.setScreen(main[0]);
             AbstractWidget entry = findOptionsButton(main[0]);
-            check(entry.visible && entry.active, "hiding the pause entry hid the title-menu entry");
+            check(MinecraftUi.isVisible(entry) && entry.active, "hiding the pause entry hid the title-menu entry");
         });
         waitFrames(2);
         screenshot("39-title-settings-entry");
@@ -1414,7 +1413,7 @@ public final class SelfTest {
             paused[0] = new OptionsScreen(new PauseScreen(true), mc.options);
             mc.gui.setScreen(paused[0]);
             AbstractWidget entry = findOptionsButton(paused[0]);
-            check(entry.visible && entry.active, "restored pause settings entry is missing");
+            check(MinecraftUi.isVisible(entry) && entry.active, "restored pause settings entry is missing");
             LOG.info(TAG + "pause settings visibility: Basic control, disabled master, return/reopen, persistence and title recovery passed");
         });
         act("restore after pause settings entry checks", () -> {
@@ -1512,7 +1511,7 @@ public final class SelfTest {
     }
 
     private static void key(GuiEventListener widget, int key, int keycode) {
-        widget.keyPressed(new KeyEvent(key, keycode, 0));
+        widget.keyPressed(MinecraftUi.keyEvent(key, keycode, 0));
     }
 
     private static void click(Screen s, AbstractWidget w) {
@@ -1651,7 +1650,7 @@ public final class SelfTest {
     private void checkLayout(Screen s, String what, boolean labels) {
         List<AbstractWidget> widgets = new ArrayList<>();
         for (GuiEventListener child : s.children()) {
-            if (child instanceof AbstractWidget w && w.visible) {
+            if (child instanceof AbstractWidget w && MinecraftUi.isVisible(w)) {
                 widgets.add(w);
             }
         }

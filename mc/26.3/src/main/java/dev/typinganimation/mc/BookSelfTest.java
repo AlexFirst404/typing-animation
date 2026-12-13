@@ -16,7 +16,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookSignScreen;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.network.Filterable;
@@ -143,7 +142,7 @@ public final class BookSelfTest {
         Button sign = bookScreen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b -> b.getMessage().getString().equals(Component.translatable("book.signButton").getString()))
                 .findFirst().orElseThrow();
-        sign.onPress(new KeyEvent(0, 0, 0));
+        sign.onPress(MinecraftUi.keyEvent(0, 0, 0));
         require(client.gui.screen() instanceof BookSignScreen, "The actual vanilla signing screen did not open");
         title = client.gui.screen().children().stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
                 .findFirst().orElseThrow();
@@ -166,7 +165,7 @@ public final class BookSelfTest {
         Button cancel = client.gui.screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
                 .filter(b -> b.getMessage().getString().equals(Component.translatable("gui.cancel").getString()))
                 .findFirst().orElseThrow();
-        cancel.onPress(new KeyEvent(0, 0, 0));
+        cancel.onPress(MinecraftUi.keyEvent(0, 0, 0));
         require(client.gui.screen() == bookScreen, "Signing Cancel did not restore the real editor");
         page = bookScreen.children().stream().filter(MultiLineEditBox.class::isInstance)
                 .map(MultiLineEditBox.class::cast).findFirst().orElseThrow();
@@ -213,6 +212,6 @@ public final class BookSelfTest {
 
     private static WidgetAnimation animation() { return ((TypingStateHolder) page).typinganimation$animation(); }
     private static void type(Screen s, char c) { require(s.charTyped(new CharacterEvent(c)), "Book input rejected"); }
-    private static void key(Screen s, int key, int keycode) { s.keyPressed(new KeyEvent(key, keycode, 0)); }
+    private static void key(Screen s, int key, int keycode) { s.keyPressed(MinecraftUi.keyEvent(key, keycode, 0)); }
     private static void require(boolean valid, String message) { if (!valid) throw new AssertionError(message); }
 }

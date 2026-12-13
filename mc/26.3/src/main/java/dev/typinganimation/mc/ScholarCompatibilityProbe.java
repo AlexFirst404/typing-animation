@@ -13,7 +13,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import java.lang.reflect.Field;
@@ -207,7 +206,7 @@ public final class ScholarCompatibilityProbe {
     private static void type(AbstractWidget box, char c) {
         require(box.charTyped(new CharacterEvent(c)), "Scholar widget rejected a test character");
     }
-    private static void key(AbstractWidget box, int key) { box.keyPressed(new KeyEvent(key, 0, 0)); }
+    private static void key(AbstractWidget box, int key) { box.keyPressed(MinecraftUi.keyEvent(key, 0, 0)); }
 
     /** Runs Scholar's real page setter, skipping the concrete screen's world/network-dependent constructor. */
     private static Object createPageFixture(AbstractWidget left, AbstractWidget right, String leftText, String rightText) throws Exception {
@@ -235,7 +234,7 @@ public final class ScholarCompatibilityProbe {
     }
     private static void require(boolean valid, String message) { if (!valid) throw new AssertionError(message); }
 
-    private static final class ProbeScreen extends Screen {
+    private static final class ProbeScreen extends TypingAnimationScreen {
         AbstractWidget left, right, titleBox;
         long frames;
         ProbeScreen() { super(Component.literal("Scholar compatibility self-test")); }
@@ -262,10 +261,10 @@ public final class ScholarCompatibilityProbe {
             editor.getClass().getMethod("setCursorToEnd", boolean.class).invoke(editor, false);
             return box;
         }
-        @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        @Override protected void extractTypingState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
             frames++;
             graphics.fill(0, 0, width, height, 0xFF20242C);
-            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            super.extractTypingState(graphics, mouseX, mouseY, partialTick);
         }
         @Override public void onClose() { }
         @Override public boolean shouldCloseOnEsc() { return false; }
