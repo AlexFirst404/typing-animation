@@ -1,0 +1,327 @@
+{
+  "version": "1.6.0",
+  "projectId": "1741028",
+  "files": [
+    {
+      "filename": "typinganimation-1.6.0+1.20-1.20.1-fabric.jar",
+      "target": "1.20.1-fabric",
+      "sha512": "0b12e8e49d3377bbda152418e897fcd1068610feb292eb22312d9ea34c652af8bfa90cc5b0795d8d7bae2dea0cc4340953315f614644df185a70bc24b3bcf1a8",
+      "metadataSha512": "7a562f9b1895361b9377a3d44d949bd4aa0f5f821f94f2222a9aee03eeb32c4f0985b2f328cba2d26779e10a752917dcb5870191166c068ac68825a1330da809",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:41.319Z",
+      "fileId": 10271942,
+      "uploadedAt": "2026-12-13T11:05:42.934Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.20-1.20.1-forge.jar",
+      "target": "1.20.1-forge",
+      "sha512": "a6d33438f60f89f84012d3c50f752ebc7287e95e9a4098293ab3914416eebba6a1857658a218f753324cf3a95967b7d54b5ff05e01ea71f2fd85b27d6a329da1",
+      "metadataSha512": "88792df7133d48b82ae0c8d3a2366f215e141ae5007791a917ca8c417b8f28da813ee7440606ff0128ea096ee296f33feddc97adc793909f4d31166097e2f6e6",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:42.936Z",
+      "fileId": 10271943,
+      "uploadedAt": "2026-12-13T11:05:44.220Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21-1.21.1-fabric.jar",
+      "target": "1.21.1-fabric",
+      "sha512": "a8cb823a56d7a5301323b5e15a59622903a1c88993984bc49441dfb2005f8230f02066377d74111bac3928e278937cf889a2feec534611f6c74e11823370aa28",
+      "metadataSha512": "3c40f63d95173b9d05e47558d29a23ac4e58cae7785c3306bec5517a11b9edae46fa890d957d531eb2624298256e343bd9fcc850de028e550d49d65a4947d36a",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:44.222Z",
+      "fileId": 10271946,
+      "uploadedAt": "2026-12-13T11:05:45.371Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21-1.21.1-forge.jar",
+      "target": "1.21.1-forge",
+      "sha512": "8533f19e31ce5b5b6d470dc577b4f7bb731c2b0ba2830f31f912b0115f2b9a781c816789fc1736bbcb7e6edb66649cc95a432b5b6ce06506bfaa169d0b03855d",
+      "metadataSha512": "621aba98f00b3ec00e4e8e90107c9df3a3a2f6bfb3ceaaf0af254e2c4e0e90c979f6faa084f9a310e2b5ef1b335406806210786c0e4d8efc88152130269f4918",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:45.373Z",
+      "fileId": 10271947,
+      "uploadedAt": "2026-12-13T11:05:46.358Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21-1.21.1-neoforge.jar",
+      "target": "1.21.1-neoforge",
+      "sha512": "070fcbfde5597d8e033ef3c42cc3853f704a50b6846cedeb99da70264ebef801dbf0dee385c8dd3f2c84753b2c9f3af5e44b94f3bd2418a4d6355345b84521fc",
+      "metadataSha512": "e2bab99a930904f7d953ec1c3ddf4bf97654b6bf81f0bef210d3e17ada2ede3318d6509fd03f170ad57d1ac98d839372282959a1285131cd2ba1f9b6d948818d",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:46.360Z",
+      "fileId": 10271948,
+      "uploadedAt": "2026-12-13T11:05:47.353Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.4-fabric.jar",
+      "target": "1.21.4-fabric",
+      "sha512": "45d9f486b194880969b94acdba668b9218b4972187f9c9a8370264535c4fa31d7f4b34e52065d6ae67f5c96f8ba49225b1132a3842eccfb3bfbfc8c8a3a03419",
+      "metadataSha512": "ec001bfc903049d2bbd3485c243d903f08f152b28b0fa872d0f8e6fc1530796cf213f416c4544a3afc3e92c157a0e140780ffb12a363c8fd00ace1324259a808",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:47.359Z",
+      "fileId": 10271950,
+      "uploadedAt": "2026-12-13T11:05:48.706Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.4-forge.jar",
+      "target": "1.21.4-forge",
+      "sha512": "c0a51d2a51c81a6eff071c3f43ea9b072c4fb873f56e4e5a8feae9b3fc82afe7564253dc8b11f502e9116c981cbbd7b0105daf189b9cb13a3897e44c166c5b1e",
+      "metadataSha512": "9a0a831202f0b8b8b9dd3d6050849f29e204bc1eab52539fb31e06386393bc95c0deb996fc15bfb24a95daecc8ae13ea5ad1d5bc10af3dc49a0c244e498aec90",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:48.708Z",
+      "fileId": 10271955,
+      "uploadedAt": "2026-12-13T11:05:49.794Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.4-neoforge.jar",
+      "target": "1.21.4-neoforge",
+      "sha512": "e49dbe638e110f08880c1bcdb655acb3ad7a03b5001398d2c17e2bb454d8afe07f9df3bff437a1806e4a07a31fd44b5c93099ec8c8cac983109e8dea3c4b8e3a",
+      "metadataSha512": "2e3927c0c18fbfa36f84c8ea0e400de4965fc6d505f7ff4fe97e30d20f41e7226c6b3a303970cf3cad97ba8e8ccbcbf88110d8e050d0b28fdf50e2d49836898b",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:49.795Z",
+      "fileId": 10271956,
+      "uploadedAt": "2026-12-13T11:05:51.275Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.5-fabric.jar",
+      "target": "1.21.5-fabric",
+      "sha512": "05cc08cb73c42afefc29e105c6df4f35dee0e0eec89e6340c60f1003647b26725910c5dae4f909696d0e1633bfc746a0400f1aa355c3ca58df951240075b1722",
+      "metadataSha512": "ea4a9cb60775d671a70857f02a046c11558e4e18c50e3478323515eaf7ccfbbc66f965afa6589d56c04e6d8e1d5494db75b7af42a66d2562ca17819fa59226b6",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:51.277Z",
+      "fileId": 10271958,
+      "uploadedAt": "2026-12-13T11:05:52.611Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.5-forge.jar",
+      "target": "1.21.5-forge",
+      "sha512": "0f251ac74f8f86e33a311864a2b300739ed90cae6d764cda9188f51c955e3533d03618453b5e6b29850dc3ecf07c89e37106e905017dbf12782e205bdad142e5",
+      "metadataSha512": "125f6ecdd674ec68c9575eb6e0f7818685a7c7d23cc16737d60f22dfb4f47e78fa8486ebf3361d6a971e8866513acc6a668ae1ad4bd37fa3b0d4f896ca2c3689",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:52.614Z",
+      "fileId": 10271959,
+      "uploadedAt": "2026-12-13T11:05:53.542Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.5-neoforge.jar",
+      "target": "1.21.5-neoforge",
+      "sha512": "6ae385dc886321aa970f5ee114760bef51f5d23693b4a863aaccb255eb7cba4db5bfd20f099095ad774ce48f9f09d1ed5ba3e2194457e226f93c6c89e12c1a06",
+      "metadataSha512": "17521216e7f183c383d5ecef2c33e62628f23eff57164657f8a04c8109cf8cc2781d242e3fb7b951737260d5c2d2fb2215314a5b966efb662c228308387e8a46",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:53.544Z",
+      "fileId": 10271960,
+      "uploadedAt": "2026-12-13T11:05:55.198Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.6-1.21.8-fabric.jar",
+      "target": "1.21.8-fabric",
+      "sha512": "30ecfe0e6fd38687a48f1bcdb937d99fccf38d61579fd2667d104d7ac89c788d89032e144677e6651cb00cf4c66124aa816e0515fada6c888eddf1beb2de4826",
+      "metadataSha512": "563c4f9d9d507d465a157f816ac738cd6ae5b670bfcac965e7152af15ddb84ba24a48fa078c26a09411a18013a3e79c6fa32d4e36a21e79932e538567f345ac1",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:55.200Z",
+      "fileId": 10271963,
+      "uploadedAt": "2026-12-13T11:05:56.155Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.6-1.21.8-forge.jar",
+      "target": "1.21.8-forge",
+      "sha512": "c265cd38105fedcae5065f6411df4ed9463ebd35a2c7f4ae19deb46461121b1754964bc788632c3a727ecc0f80dcbfc5f8c65f0925b2cf5e6a3e5ba3b6ce97fa",
+      "metadataSha512": "40a3323c697d84bb3a940e68fe455d3bcf5f435ac2c2f8467491ced7c2560495bcc1e91796db470c84b754ab8ff7cda193cffd4f348e3f9322e2ff52a814e9f9",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:56.157Z",
+      "fileId": 10271964,
+      "uploadedAt": "2026-12-13T11:05:57.382Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.6-1.21.8-neoforge.jar",
+      "target": "1.21.8-neoforge",
+      "sha512": "ff2f014b8e6bc699c03adada2f1a6f9b1a9e5fe097ad2f8a1d37ceee7879b9215e868798aa1d01878752da6cc8f31a16a57efff6a0762ce296756b8093b60f02",
+      "metadataSha512": "e7f46c2cadc2c14119f221ca85da6e94a1df548453c9d185c0537ed63a5889c4102de836819897636fc32bd85eebb1b7ed5a6443187ace338d5789afcbb96b89",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:57.384Z",
+      "fileId": 10271965,
+      "uploadedAt": "2026-12-13T11:05:58.370Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.9-1.21.10-fabric.jar",
+      "target": "1.21.10-fabric",
+      "sha512": "62f57f4b9bd5643726f1f261c223bc94ae196d406cc6596514cbedb6157158cf161ab03ba90dcec4c154b3b1dfd90595488495ae08e4bbed1533b1695ef80a4d",
+      "metadataSha512": "f322d0d3cd7ae4b6a02e49b61120380c1060f834dcc532a18d202c85ff6e5d5ec0cab04ecbfac41f08081b1307cd43d6d84a416949a739a310db76544f32aafc",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:58.371Z",
+      "fileId": 10271967,
+      "uploadedAt": "2026-12-13T11:05:59.226Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.9-1.21.10-forge.jar",
+      "target": "1.21.10-forge",
+      "sha512": "c9faa651ed71fe8d0dcbf03e68c0d4336b01be5f355c83d412de1624846217c3eb66190081680da31da5d43fdab7360f88e8d203022bf68d33e5373d855fc3d9",
+      "metadataSha512": "2cc3a8347a7f2ff45988c79e0fe446d92a6b9c4c332ee13c9cd82a8fd61a3e27b65cfb2ffa29336c5e7a9664598deb018313de8abee98c850e5ac71df0bb1dfc",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:05:59.228Z",
+      "fileId": 10271969,
+      "uploadedAt": "2026-12-13T11:06:00.423Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.9-1.21.10-neoforge.jar",
+      "target": "1.21.10-neoforge",
+      "sha512": "57629aef6eb15b3d850e844a32507e211d5f9c22a88e6aa0a448370fe77d2707eb20c06fddc4b915acabb7ac22a7469bdfcf47f8ce59ec64c6ed93e1cf737834",
+      "metadataSha512": "e06d6894570493a5d5abd1a2b4dd3f9623381304a9a2f4be9192c06e2d648764f5231725e0ce08994c4503df267c58f98c24f22cc5becfc3e476811059bafe9f",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:00.424Z",
+      "fileId": 10271971,
+      "uploadedAt": "2026-12-13T11:06:01.354Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.11-fabric.jar",
+      "target": "1.21.11-fabric",
+      "sha512": "55ae8554343f9bc7eb88d1aa2d2e0ea38c4a8aacde71d2358fda25c519d2290d6fa9c90548f2584ab61a6e0de936d361cea13a5d950a3577027c0edacd88f0ad",
+      "metadataSha512": "d7742849c9dd507be8a69e6c9c4b6b2800a4538ed4bbd77c700db4b5ed36d17706519eb3484c4e06f58860aba1de8366892e33d7fb5955dba4d03b913d87557c",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:01.356Z",
+      "fileId": 10271972,
+      "uploadedAt": "2026-12-13T11:06:02.256Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.11-forge.jar",
+      "target": "1.21.11-forge",
+      "sha512": "d6febf37074129caac46469c018909430cfd7136165f918414d68e2413c30624c3fd0a2c7dbde65cdcf7e5e7a422504dfd79522e8be4a20d8f829d3bcfafb81f",
+      "metadataSha512": "917050109cf8a77bb677d56afc27115d7a0b45fa3ddeaa261031cc0d24d0d77de9804e379bdca73ce9d8723d93952f00a3fbb8fa876cc227d07a469bd8fba91b",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:02.258Z",
+      "fileId": 10271973,
+      "uploadedAt": "2026-12-13T11:06:03.237Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+1.21.11-neoforge.jar",
+      "target": "1.21.11-neoforge",
+      "sha512": "a7d59ac26b10362c8806e5f6edd75a28e8e4f2964cf03d62d1651ee77dcaa3a3d337ce26b5e8bc35a515c6ab2ba2bc3429b48c5c014292386db3d75106eb12c1",
+      "metadataSha512": "72fd9e7b11c0a7d11807cad66981e2b8afddd711d06a3bfc7a8e32f500ad11430090e66c0342b929c3f623192c84fd6744ea980023938d7c692463e0cf74b2c0",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:03.238Z",
+      "fileId": 10271974,
+      "uploadedAt": "2026-12-13T11:06:04.069Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.1-26.1.2-fabric.jar",
+      "target": "26.1.2-fabric",
+      "sha512": "7a94ee05300a5992fb4e5a99c8b3ba907c9c5216219a33bb4836651d9d7045b3ac459275310f6966899b245bbb06382e9ed8ee2d5321590a370b3def3508f997",
+      "metadataSha512": "f785f48bc4442224b2597bf8d02ab84ffd2d82400a3f306dfed698a91a4d97d98fb407a8d561c6613e0a7ba14fc2bb1a75922cb5e1cf3def85e4f804e9bae6ad",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:04.071Z",
+      "fileId": 10271975,
+      "uploadedAt": "2026-12-13T11:06:05.237Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.1-26.1.2-forge.jar",
+      "target": "26.1.2-forge",
+      "sha512": "2802315b93eaf24801890b1bf125cab61abdffb8ff6d7fe8537a8b5c2a17ed4338765b24c08f7921161f374848e3075f36cfd387622a87986a5c37cadd62b6af",
+      "metadataSha512": "a6e03187125c73f87ed2cfc3eb28fbc5365ef9d4b7d9f53866b5f8240ee20a92ff9b9868a292c2d000c5f9bcfa9e1db20b646ce300a110521e8e7b692340ae59",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:05.239Z",
+      "fileId": 10271977,
+      "uploadedAt": "2026-12-13T11:06:06.140Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.1-26.1.2-neoforge.jar",
+      "target": "26.1.2-neoforge",
+      "sha512": "b4f624ef2c17c3d659bf9af1fd690f7447ffa977cef3e98db0510f5fa8a3d202d1ce31fccca3b8d3490c25347b3e153d19738787d519fe54fbe8086c8b2da019",
+      "metadataSha512": "b4327f1273572950f23e2290a47d96affdaa30cf3f41cb8450052d6481f2fc7839c23a6c380a7d984f20be9580b00ac8345a2a1f38e38ba3ba34d670093ef6dd",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:06.143Z",
+      "fileId": 10271978,
+      "uploadedAt": "2026-12-13T11:06:07.108Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.2-fabric.jar",
+      "target": "26.2-fabric",
+      "sha512": "d09a61437ce562a726463919c4ee6b6afa8f0eeccbff926b0e962b734f408644de254554e7f7dfa1b4a83eb28d8a5feee6bb818eeae74b053a2e3c93f95871ab",
+      "metadataSha512": "049118e8bfaac9b719be72c3a2b82f4633f7e58de7c7a6f82380ce78aec72b695675cfca04ec8ddce069c03d0fbddebf12c8cd130ba117f69dbdc9e79ea0037b",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:07.112Z",
+      "fileId": 10271979,
+      "uploadedAt": "2026-12-13T11:06:07.993Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.2-forge.jar",
+      "target": "26.2-forge",
+      "sha512": "526993b6cc0a1c77ec05302a13042446a9bb7a5d418fdd09803da95a8a01f89758483c8a500ac2b4968efa498135c5146cd76d31649216f9e9e69f047f699a69",
+      "metadataSha512": "ae9e6810fe761852db85fbd92302bd40f816830824c65434931a5f1494409aa87e5c958ac25c1254d0cfc56ebc358235635b3a78569eb2fc41460029b22a0b33",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:07.995Z",
+      "fileId": 10271980,
+      "uploadedAt": "2026-12-13T11:06:09.215Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.2-neoforge.jar",
+      "target": "26.2-neoforge",
+      "sha512": "8957c0cabd83bcff6fafbe4796b9f83c671873ce9f7e48d4ef5a55b010b190817eafe7890f9e6d7cb3f70a39a7e69bf2e6f5762bf6effab6c16bd21751d9faf5",
+      "metadataSha512": "c2ec94733614696d0c4f99030c0fde93551c3c1c46233a2d128ec56f217dfc6239ef5b2419c7260368fe3d56bd288842164d631e3f702e4c49a1d77a3753ac65",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:09.217Z",
+      "fileId": 10271981,
+      "uploadedAt": "2026-12-13T11:06:10.226Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.3-fabric.jar",
+      "target": "26.3-fabric",
+      "sha512": "772ad31956a9c70ee3de15ecd2ea8b3ae18f09bb3af0517f36f5f2d1ce40b6b6ca9d16673c21dfd5caf7ddf314672be7941d6125fbfdb99647a24ad26b046c36",
+      "metadataSha512": "4a0a485edce528c614b56bc0c1a63ba75141de9df1761606e221ba504e0d7c51bd141bb42ddf6c705d1cbb1569c3467f8be58f52a340f81b1f43998310efe762",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:10.228Z",
+      "fileId": 10271982,
+      "uploadedAt": "2026-12-13T11:06:11.065Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.3-forge.jar",
+      "target": "26.3-forge",
+      "sha512": "0ce494aca6231c27c2033d7010e061fadf9e5f5aa849e9cde2ea1e065e6baa7f9827fa185527ccc25e335389c17042df9d177154036a22ab68879fb0ad33c828",
+      "metadataSha512": "7bacc1c26ce12f51d7082c077cbd69a307a73986e03e46be194ecb025b13db48b6cc4950e66aec830c7decfc72776a5eaad9a67f9154774bc261c44c65c53e31",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:11.067Z",
+      "fileId": 10271983,
+      "uploadedAt": "2026-12-13T11:06:12.026Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.3-neoforge.jar",
+      "target": "26.3-neoforge",
+      "sha512": "45ce6494ad22d1b29410669315532bded77c15308423ca2ac7e8de4590abfd812a753e6d3c64aea2320c907e8a18e77e703a25c876ed2d79d55cc6e0f664b886",
+      "metadataSha512": "07bc7ae33eff4745863c383450023b2b6c9318d97b0c09c684245df616ae58226e0098f0dc04f90eb258defadf2c6d2472912036b030fa2d1c9132a743eb41a6",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:12.028Z",
+      "fileId": 10271985,
+      "uploadedAt": "2026-12-13T11:06:12.876Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.4-fabric.jar",
+      "target": "26.4-fabric",
+      "sha512": "6e1f5976ea62f833707d1ceaaa60448f5f326024a777a2a9e537522b49ca40abdbebe364cc89a5b439bc50ad1b70da3850695e3d068e9e80ff86a8d8e82ed9ac",
+      "metadataSha512": "f877721d3e061c9051129f635338f58ee7156293a1790cda8813e225962c4a3e27ce2c16ec36cd4564a4a63bd287c32a06f7d4cc395590975ad6fd8fb2964465",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:12.878Z",
+      "fileId": 10271986,
+      "uploadedAt": "2026-12-13T11:06:13.728Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.4-forge.jar",
+      "target": "26.4-forge",
+      "sha512": "56211a2f0b967ec8d95c3c90afcf30a7e9fce7a334873ab3295459c627523ef51f20fd7b9333cca32ac45556a8c3dfa48f230e633ca93e13a195e444a52aaf22",
+      "metadataSha512": "3f06ee3d42df7982de6cb3a52df6de72024754fee2ed742d44aa82d6d404af170a9f0d9b374a7f0fdac9f991ca5f3a56ce5b8f13aa8af854518b18d3bd3cebc1",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:13.730Z",
+      "fileId": 10271987,
+      "uploadedAt": "2026-12-13T11:06:14.603Z"
+    },
+    {
+      "filename": "typinganimation-1.6.0+26.4-neoforge.jar",
+      "target": "26.4-neoforge",
+      "sha512": "297efdc0c66124888d67887d5b6a5cd5adc249c90d7b233a31e0cca154e456ad312c13997ebf7b64ba355792c5004fc5e6c27726d33454411172b849cb58a089",
+      "metadataSha512": "99f1545098dfbe779e17d4066c99237303e27798e39933b9da7fb33d6ab958d184a1610bd2f7214c05ab6f2d096856ab58758ec4e18ad313db7308956a29de3f",
+      "projectId": "1741028",
+      "startedAt": "2026-12-13T11:06:14.605Z",
+      "fileId": 10271988,
+      "uploadedAt": "2026-12-13T11:06:15.669Z"
+    }
+  ],
+  "pending": null
+}
